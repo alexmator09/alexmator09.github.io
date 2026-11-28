@@ -6,7 +6,7 @@
   <title>Projects - alexmator09</title>
   <meta name="description" content="Projects by alexmator09.">
   <link rel="icon" href="images/profile.png">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 
 <body>
@@ -31,16 +31,17 @@
       <!--
         ==========================================================
         HOW TO ADD A NEW PROJECT
-        1. Copy one full <article> ... </article> block below.
+        1. Copy one full <a class="project"> ... </a> block below.
         2. Paste it at the TOP of this list (newest first).
-        3. Change the title, text, tags and links.
+        3. Change the link (href), title, text and tags.
         4. (Optional) Put an image in images/projects/ and add:
            <img src="images/projects/my-image.png" alt="Project name">
-           as the first line inside the <article>.
+           as the first line inside the <a>.
+        The whole card is a link, so do not put another link inside it.
         ==========================================================
       -->
 
-      <article class="project reveal">
+      <a class="project reveal" href="https://github.com/alexmator09/download-organizer" target="_blank" rel="noopener">
         <div class="project-body">
           <h3>Download Organizer</h3>
           <p>Bash script that sorts the Downloads folder by file type, with a dry run before moving anything.</p>
@@ -48,13 +49,10 @@
             <span class="tag">Bash</span>
             <span class="tag">Linux</span>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/alexmator09">Code</a>
-          </div>
         </div>
-      </article>
+      </a>
 
-      <article class="project reveal">
+      <a class="project reveal" href="https://github.com/alexmator09/alexmator09.github.io" target="_blank" rel="noopener">
         <div class="project-body">
           <h3>Personal website</h3>
           <p>This portfolio: a simple, minimalist site made with plain HTML, CSS and JavaScript.</p>
@@ -63,11 +61,8 @@
             <span class="tag">CSS</span>
             <span class="tag">JavaScript</span>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/alexmator09">Code</a>
-          </div>
         </div>
-      </article>
+      </a>
 
     </div>
   </main>
