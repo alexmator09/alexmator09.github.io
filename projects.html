@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects - alexmator09</title>
+  <meta name="description" content="Projects by alexmator09.">
+  <link rel="icon" href="images/profile.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">alexmator09</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="projects.html">Projects</a>
+      <button id="theme-toggle" aria-label="Change theme">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-title reveal">
+      <h1>Projects</h1>
+      <p>All my work in one place. I will keep adding more over time.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!--
+        ==========================================================
+        HOW TO ADD A NEW PROJECT
+        1. Copy one full <article> ... </article> block below.
+        2. Paste it at the TOP of this list (newest first).
+        3. Change the title, text, tags and links.
+        4. (Optional) Put an image in images/projects/ and add:
+           <img src="images/projects/my-image.png" alt="Project name">
+           as the first line inside the <article>.
+        ==========================================================
+      -->
+
+      <article class="project reveal">
+        <div class="project-body">
+          <h3>Download Organizer</h3>
+          <p>Bash script that sorts the Downloads folder by file type, with a dry run before moving anything.</p>
+          <div class="tags">
+            <span class="tag">Bash</span>
+            <span class="tag">Linux</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alexmator09">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-body">
+          <h3>Personal website</h3>
+          <p>This portfolio: a simple, minimalist site made with plain HTML, CSS and JavaScript.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/alexmator09">Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year">2026</span> alexmator09
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
