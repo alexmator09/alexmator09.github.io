@@ -119,22 +119,58 @@ if (reduceMotion) {
   requestAnimationFrame(loop);
 }
 
-// ---------- 2. Reveal elements when they enter the screen ----------
+// ---------- 2. Scroll progress bar and header ----------
+const progress = document.createElement("div");
+progress.id = "progress";
+progress.setAttribute("aria-hidden", "true");
+document.body.prepend(progress);
+
+const header = document.querySelector(".site-header");
+
+function onScroll() {
+  const top = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const amount = max > 0 ? top / max : 0;
+
+  progress.style.transform = "scaleX(" + amount + ")";
+
+  if (header) {
+    header.classList.toggle("scrolled", top > 10);
+  }
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// ---------- 3. Reveal elements when they enter the screen ----------
 // Add the class "reveal" to any element you want to animate
 const items = document.querySelectorAll(".reveal");
+
+// Small delay between elements, so they appear one after another
+items.forEach((item, i) => {
+  item.style.transitionDelay = (i % 4) * 0.08 + "s";
+});
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target); // only once
+      const item = entry.target;
+      item.classList.add("visible");
+      observer.unobserve(item); // only once
+
+      // When the animation is done, remove the helper classes
+      // so they do not slow down the hover effects of the cards
+      setTimeout(() => {
+        item.classList.remove("reveal", "visible");
+        item.style.transitionDelay = "";
+      }, 1200);
     }
   });
 }, { threshold: 0.1 });
 
 items.forEach((item) => observer.observe(item));
 
-// ---------- 3. Current year in the footer ----------
+// ---------- 4. Current year in the footer ----------
 const year = document.getElementById("year");
 if (year) {
   year.textContent = new Date().getFullYear();
