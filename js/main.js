@@ -13,9 +13,10 @@ const ctx = canvas.getContext("2d");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Settings (change them to adjust the waves)
-const LINES = 7;                 // how many waves
-const SPEED = 0.0006;            // how fast they move by themselves
-const COLOR = "190, 242, 100";   // light lime (red, green, blue)
+const LINES = 7;                  // how many waves
+const SPEED = 0.0006;             // how fast they move by themselves
+const LIME = "182, 245, 51";      // lime (red, green, blue)
+const WHITE = "255, 255, 255";    // white
 
 let width = 0;
 let height = 0;
@@ -41,11 +42,27 @@ function draw(time) {
   mouse.y += (mouse.goalY - mouse.y) * 0.08;
   mouse.power += (mouse.goalPower - mouse.power) * 0.05;
 
+  // Soft lime light under the mouse
+  if (mouse.power > 0.01) {
+    const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 280);
+    glow.addColorStop(0, "rgba(" + LIME + ", " + (0.12 * mouse.power) + ")");
+    glow.addColorStop(1, "rgba(" + LIME + ", 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+  }
+
   for (let i = 0; i < LINES; i++) {
     const base = height * (0.45 + (i / LINES) * 0.6); // vertical position of this wave
     const size = 18 + i * 5;                          // height of the wave
     const freq = 0.0016 + i * 0.00025;                // how close the bumps are
-    const alpha = 0.05 + (i / LINES) * 0.12;          // lower waves are brighter
+    let alpha = 0.1 + (i / LINES) * 0.22;             // lower waves are brighter
+
+    // Every third wave is white (softer), the others are lime
+    let color = LIME;
+    if (i % 3 === 0) {
+      color = WHITE;
+      alpha = alpha * 0.55;
+    }
 
     ctx.beginPath();
 
@@ -58,7 +75,7 @@ function draw(time) {
       // Interaction: ripples around the mouse
       const dist = Math.hypot(x - mouse.x, base - mouse.y);
       const near = Math.exp(-(dist * dist) / (2 * 220 * 220));
-      y += near * mouse.power * 28 * Math.sin(dist * 0.03 - time * 0.006);
+      y += near * mouse.power * 30 * Math.sin(dist * 0.03 - time * 0.006);
 
       if (x === 0) {
         ctx.moveTo(x, y);
@@ -67,8 +84,8 @@ function draw(time) {
       }
     }
 
-    ctx.strokeStyle = "rgba(" + COLOR + ", " + alpha + ")";
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "rgba(" + color + ", " + alpha + ")";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
   }
 }
