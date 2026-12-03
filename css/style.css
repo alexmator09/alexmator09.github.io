@@ -8,11 +8,14 @@
 /* ---------- Colors ---------- */
 :root {
   --bg: #0a0a0a;
-  --text: #f2f2f2;
-  --muted: #8c8c8c;
-  --line: #232323;
-  --card: #111111;
-  --accent: #bef264; /* light lime */
+  --text: #ffffff;
+  --soft: #b8b8b8;          /* body text that is not a title */
+  --muted: #8c8c8c;         /* dates and small details */
+  --line: #262626;
+  --line-strong: #3a3a3a;   /* borders of tags */
+  --card: #101010;
+  --accent: #b6f533;        /* lime */
+  --accent-glow: rgba(182, 245, 51, 0.18);
 }
 
 /* ---------- Base ---------- */
@@ -26,6 +29,7 @@
 html {
   background: var(--bg);
   color-scheme: dark;
+  scrollbar-color: var(--accent) var(--bg);
 }
 
 body {
@@ -59,7 +63,7 @@ main {
 a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 4px;
   transition: text-decoration-color 0.2s;
 }
@@ -68,17 +72,17 @@ a:hover {
   text-decoration-color: var(--accent);
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 h1 {
   font-size: clamp(2.2rem, 8vw, 3.2rem);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  color: var(--text);
 }
 
 h2 {
@@ -110,8 +114,13 @@ section {
 }
 
 .logo {
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
+  transition: color 0.2s;
+}
+
+.logo:hover {
+  color: var(--accent);
 }
 
 .nav {
@@ -121,8 +130,10 @@ section {
 }
 
 .nav a {
-  color: var(--muted);
+  color: var(--soft);
   text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
   transition: color 0.2s;
 }
 
@@ -130,8 +141,10 @@ section {
   color: var(--accent);
 }
 
+/* Current page: white with a lime line under it */
 .nav a.active {
   color: var(--text);
+  border-bottom-color: var(--accent);
 }
 
 /* ---------- Hero (home page) ---------- */
@@ -145,16 +158,18 @@ section {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  margin-bottom: 24px;
-  border: 1px solid var(--line);
+  margin-bottom: 28px;
+  border: 2px solid var(--text);
+  /* Thin lime ring around the photo */
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
   /* Gray by default, color on hover */
   filter: grayscale(1);
-  transition: filter 0.4s, border-color 0.4s;
+  transition: filter 0.4s, box-shadow 0.4s;
 }
 
 .avatar:hover {
   filter: grayscale(0);
-  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent), 0 0 28px 6px var(--accent-glow);
 }
 
 /* Blinking cursor after the name */
@@ -169,7 +184,7 @@ section {
 }
 
 .intro {
-  color: var(--muted);
+  color: var(--soft);
   margin-top: 16px;
   max-width: 46ch;
 }
@@ -186,8 +201,20 @@ section {
   margin-bottom: 0;
 }
 
+/* Small lime square before every section title */
+.section-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  background: var(--accent);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
 .section-head a {
-  color: var(--muted);
+  color: var(--soft);
   font-size: 0.9rem;
   text-decoration: none;
   transition: color 0.2s;
@@ -204,10 +231,15 @@ section {
 
 .list li {
   border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s;
 }
 
 .list li:first-child {
   border-top: 1px solid var(--line);
+}
+
+.list li:hover {
+  border-bottom-color: var(--accent);
 }
 
 .row {
@@ -236,16 +268,18 @@ section {
 
 .pill {
   font-size: 0.8rem;
-  color: var(--muted);
-  border: 1px solid var(--line);
+  color: var(--soft);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 2px 10px;
-  transition: border-color 0.2s, color 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
+/* On hover the tags fill with lime */
 .row:hover .pill {
+  background: var(--accent);
   border-color: var(--accent);
-  color: var(--accent);
+  color: #0a0a0a;
 }
 
 .date {
@@ -260,7 +294,7 @@ section {
 }
 
 .page-title p {
-  color: var(--muted);
+  color: var(--soft);
   margin-top: 12px;
 }
 
@@ -276,15 +310,16 @@ section {
   color: var(--text);
   text-decoration: none;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.25s, border-color 0.25s;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .project:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
+  box-shadow: 0 10px 36px var(--accent-glow);
 }
 
 .project img {
@@ -305,7 +340,7 @@ section {
 }
 
 .project-body p {
-  color: var(--muted);
+  color: var(--soft);
   margin-top: 6px;
 }
 
@@ -318,10 +353,16 @@ section {
 
 .tag {
   font-size: 0.8rem;
-  color: var(--muted);
-  border: 1px solid var(--line);
+  color: var(--soft);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 2px 10px;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.project:hover .tag {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---------- Blog page ---------- */
@@ -348,14 +389,14 @@ section {
 }
 
 .post p {
-  color: var(--muted);
+  color: var(--soft);
   margin-top: 10px;
   max-width: 60ch;
 }
 
 .post code {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   padding: 1px 6px;
   font-size: 0.9em;
