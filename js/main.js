@@ -3,7 +3,7 @@
 // Tell the CSS that JavaScript is running (used by the reveal effect)
 document.documentElement.classList.add("js");
 
-// ---------- 1. Animated waves in the background ----------
+// ---------- 1. Flowing waves in the background ----------
 const canvas = document.createElement("canvas");
 canvas.id = "waves";
 canvas.setAttribute("aria-hidden", "true");
@@ -13,17 +13,16 @@ const ctx = canvas.getContext("2d");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Settings (change them to adjust the waves)
-const LINES = 7;                  // how many waves
-const SPEED = 0.0006;             // how fast they move by themselves
+const LINES = 8;                  // how many waves
+const SPEED = 0.0008;             // how fast they flow
 const LIME = "182, 245, 51";      // lime (red, green, blue)
 const WHITE = "255, 255, 255";    // white
 
 let width = 0;
 let height = 0;
 
-// Mouse position (smooth) and how strong the effect is
-const mouse = { x: -1000, y: -1000, goalX: -1000, goalY: -1000, power: 0, goalPower: 0 };
-let timer = null;
+// Mouse position. It only moves the waves a tiny bit.
+const mouse = { x: 0, y: 0, goalX: 0, goalY: 0 };
 
 function resize() {
   const ratio = window.devicePixelRatio || 1;
@@ -32,61 +31,65 @@ function resize() {
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineJoin = "round";
 }
 
 function draw(time) {
   ctx.clearRect(0, 0, width, height);
 
-  // Move the mouse values slowly towards their goal (smooth effect)
-  mouse.x += (mouse.goalX - mouse.x) * 0.08;
-  mouse.y += (mouse.goalY - mouse.y) * 0.08;
-  mouse.power += (mouse.goalPower - mouse.power) * 0.05;
-
-  // Soft lime light under the mouse
-  if (mouse.power > 0.01) {
-    const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 280);
-    glow.addColorStop(0, "rgba(" + LIME + ", " + (0.12 * mouse.power) + ")");
-    glow.addColorStop(1, "rgba(" + LIME + ", 0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, width, height);
-  }
+  // Follow the mouse very slowly
+  mouse.x += (mouse.goalX - mouse.x) * 0.03;
+  mouse.y += (mouse.goalY - mouse.y) * 0.03;
+  const shiftX = (mouse.x - width / 2) * 0.05;
+  const shiftY = (mouse.y - height / 2) * 0.02;
 
   for (let i = 0; i < LINES; i++) {
-    const base = height * (0.45 + (i / LINES) * 0.6); // vertical position of this wave
-    const size = 18 + i * 5;                          // height of the wave
-    const freq = 0.0016 + i * 0.00025;                // how close the bumps are
-    let alpha = 0.1 + (i / LINES) * 0.22;             // lower waves are brighter
+    const step = i / LINES;                          // 0 = first wave, 1 = last wave
+    const base = height * (0.38 + step * 0.65) + shiftY * step; // vertical position
+    const size = 22 + i * 6;                         // height of the wave
+    const freq = 0.0014 + i * 0.0002;                // how close the bumps are
+    const speed = SPEED * (1 + i * 0.15);            // lower waves are a bit faster
 
-    // Every third wave is white (softer), the others are lime
-    let color = LIME;
-    if (i % 3 === 0) {
-      color = WHITE;
-      alpha = alpha * 0.55;
-    }
-
-    ctx.beginPath();
-
+    // Build the line of the wave
+    const line = new Path2D();
     for (let x = 0; x <= width + 8; x += 8) {
-      // Passive movement: two soft waves added together
+      const px = x + shiftX;
       let y = base;
-      y += Math.sin(x * freq + time * SPEED * (1 + i * 0.2) + i * 1.3) * size;
-      y += Math.sin(x * freq * 2.3 - time * SPEED * 1.5) * size * 0.4;
-
-      // Interaction: ripples around the mouse
-      const dist = Math.hypot(x - mouse.x, base - mouse.y);
-      const near = Math.exp(-(dist * dist) / (2 * 220 * 220));
-      y += near * mouse.power * 30 * Math.sin(dist * 0.03 - time * 0.006);
+      y += Math.sin(px * freq + time * speed + i * 1.3) * size;
+      y += Math.sin(px * freq * 2.3 - time * speed * 1.5) * size * 0.4;
 
       if (x === 0) {
-        ctx.moveTo(x, y);
+        line.moveTo(x, y);
       } else {
-        ctx.lineTo(x, y);
+        line.lineTo(x, y);
       }
     }
 
-    ctx.strokeStyle = "rgba(" + color + ", " + alpha + ")";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    // Soft white area under the wave (mixes white with the black background)
+    const area = new Path2D(line);
+    area.lineTo(width + 8, height);
+    area.lineTo(0, height);
+    area.closePath();
+    ctx.fillStyle = "rgba(" + WHITE + ", 0.022)";
+    ctx.fill(area);
+
+    if (i % 3 === 0) {
+      // Every third wave is white and thin
+      ctx.strokeStyle = "rgba(" + WHITE + ", 0.22)";
+      ctx.lineWidth = 1;
+      ctx.stroke(line);
+    } else {
+      // The others are lime: a wide faint line (glow) and a thin bright line
+      const alpha = 0.3 + step * 0.45;
+
+      ctx.strokeStyle = "rgba(" + LIME + ", " + (alpha * 0.18) + ")";
+      ctx.lineWidth = 7;
+      ctx.stroke(line);
+
+      ctx.strokeStyle = "rgba(" + LIME + ", " + alpha + ")";
+      ctx.lineWidth = 2;
+      ctx.stroke(line);
+    }
   }
 }
 
@@ -96,6 +99,9 @@ function loop(time) {
 }
 
 resize();
+mouse.x = mouse.goalX = width / 2;
+mouse.y = mouse.goalY = height / 2;
+
 window.addEventListener("resize", () => {
   resize();
   if (reduceMotion) draw(0);
@@ -105,15 +111,9 @@ if (reduceMotion) {
   // No animation: draw the waves once
   draw(0);
 } else {
-  // The waves react to the mouse (or the finger)
   window.addEventListener("pointermove", (e) => {
     mouse.goalX = e.clientX;
     mouse.goalY = e.clientY;
-    mouse.goalPower = 1;
-
-    // When the mouse stops, the ripples fade away
-    clearTimeout(timer);
-    timer = setTimeout(() => { mouse.goalPower = 0; }, 1200);
   });
 
   requestAnimationFrame(loop);
