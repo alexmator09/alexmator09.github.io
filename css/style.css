@@ -13,7 +13,7 @@
   --muted: #8c8c8c;         /* dates and small details */
   --line: #262626;
   --line-strong: #3a3a3a;   /* borders of tags */
-  --card: #101010;
+  --card: rgba(16, 16, 16, 0.85);
   --accent: #b6f533;        /* lime */
   --accent-glow: rgba(182, 245, 51, 0.18);
 }
@@ -25,9 +25,14 @@
   padding: 0;
 }
 
-/* The background color goes on html so the waves (canvas) can sit above it */
+/* Background: black with two soft white mists.
+   It goes on html so the waves (canvas) can sit above it. */
 html {
-  background: var(--bg);
+  background:
+    radial-gradient(900px 600px at 88% -8%, rgba(255, 255, 255, 0.16), transparent 62%),
+    radial-gradient(800px 600px at -8% 108%, rgba(255, 255, 255, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
   color-scheme: dark;
   scrollbar-color: var(--accent) var(--bg);
 }
@@ -39,12 +44,25 @@ body {
   min-height: 100vh;
 }
 
+/* Grid of tiny white dots that fades out towards the bottom */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+}
+
 ::selection {
   background: var(--accent);
   color: #0a0a0a;
 }
 
-/* Animated waves in the background (created by main.js) */
+/* Flowing waves in the background (created by main.js) */
 #waves {
   position: fixed;
   inset: 0;
@@ -152,6 +170,7 @@ section {
   margin-top: 8vh;
 }
 
+/* Profile photo: always in color, with a white and lime ring */
 .avatar {
   width: 112px;
   height: 112px;
@@ -160,15 +179,11 @@ section {
   display: block;
   margin-bottom: 28px;
   border: 2px solid var(--text);
-  /* Thin lime ring around the photo */
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
-  /* Gray by default, color on hover */
-  filter: grayscale(1);
-  transition: filter 0.4s, box-shadow 0.4s;
+  transition: box-shadow 0.4s;
 }
 
 .avatar:hover {
-  filter: grayscale(0);
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent), 0 0 28px 6px var(--accent-glow);
 }
 
