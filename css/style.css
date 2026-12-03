@@ -73,6 +73,20 @@ body::before {
   pointer-events: none;
 }
 
+/* Lime scroll progress bar at the top (created by main.js) */
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 30;
+  pointer-events: none;
+}
+
 main {
   max-width: 680px;
   margin: 0 auto;
@@ -124,12 +138,25 @@ section {
 }
 
 /* ---------- Header / navigation ---------- */
+/* Stays at the top while scrolling. After scrolling it gets a soft blur and a line. */
 .site-header {
-  padding: 24px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 18px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.site-header.scrolled {
+  background: rgba(10, 10, 10, 0.65);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
 }
 
 .logo {
@@ -168,23 +195,57 @@ section {
 
 /* ---------- Hero (home page) ---------- */
 .hero {
-  margin-top: 8vh;
+  margin-top: 6vh;
 }
 
-/* Profile photo: always in color, with a lime ring */
+/* Profile photo: always in color, with a lime ring that softly "breathes" */
 .avatar {
   width: 112px;
   height: 112px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   border: 3px solid var(--accent);
-  transition: box-shadow 0.4s;
+  animation: breathe 4s ease-in-out infinite;
 }
 
 .avatar:hover {
-  box-shadow: 0 0 28px 6px var(--accent-glow);
+  animation: none;
+  box-shadow: 0 0 36px 8px rgba(182, 245, 51, 0.32);
+}
+
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 14px 1px rgba(182, 245, 51, 0.12); }
+  50%      { box-shadow: 0 0 30px 6px rgba(182, 245, 51, 0.28); }
+}
+
+/* Small status tag with a pulsing lime dot */
+.status {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--soft);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 14px 4px 10px;
+  margin-bottom: 18px;
+}
+
+.status .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(182, 245, 51, 0.55); }
+  100% { box-shadow: 0 0 0 9px rgba(182, 245, 51, 0); }
 }
 
 /* Blinking cursor after the name */
@@ -202,6 +263,45 @@ section {
   color: var(--soft);
   margin-top: 16px;
   max-width: 46ch;
+}
+
+/* Buttons under the intro */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.92rem;
+  text-decoration: none;
+  background: var(--card);
+  transition: transform 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Main button: filled with lime */
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  color: #0a0a0a;
+  box-shadow: 0 6px 24px var(--accent-glow);
 }
 
 /* ---------- Section header (title + "See all" link) ---------- */
@@ -257,6 +357,7 @@ section {
 }
 
 .row {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -264,6 +365,23 @@ section {
   padding: 14px 20px;
   text-decoration: none;
   transition: background 0.25s;
+}
+
+/* Lime bar on the left that grows on hover */
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.25s;
+}
+
+.row:hover::before {
+  transform: scaleY(1);
 }
 
 /* On hover the whole row gets a very soft lime tint */
@@ -308,16 +426,28 @@ section {
   white-space: nowrap;
 }
 
-/* ---------- Projects page ---------- */
+/* ---------- Page titles (Projects and Blog) ---------- */
 .page-title {
   margin-top: 6vh;
 }
 
-.page-title p {
-  color: var(--soft);
-  margin-top: 12px;
+/* Short lime bar under the title */
+.page-title h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 16px;
+  background: var(--accent);
+  border-radius: 2px;
 }
 
+.page-title p {
+  color: var(--soft);
+  margin-top: 14px;
+}
+
+/* ---------- Projects page ---------- */
 .projects-grid {
   display: grid;
   gap: 16px;
@@ -326,6 +456,7 @@ section {
 
 /* The whole card is a link */
 .project {
+  position: relative;
   display: block;
   color: var(--text);
   text-decoration: none;
@@ -334,6 +465,25 @@ section {
   border-radius: 8px;
   overflow: hidden;
   transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+/* Lime line that runs along the top of the card on hover */
+.project::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+  z-index: 1;
+}
+
+.project:hover::before {
+  transform: scaleX(1);
 }
 
 .project:hover {
@@ -387,16 +537,23 @@ section {
 
 /* ---------- Blog page ---------- */
 .posts {
+  display: grid;
+  gap: 16px;
   margin-top: 32px;
 }
 
+/* Every post is a card, like the projects */
 .post {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 24px;
+  transition: transform 0.25s, border-color 0.25s;
 }
 
-.post:first-child {
-  border-top: 1px solid var(--line);
+.post:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .post-date {
@@ -405,7 +562,8 @@ section {
 }
 
 .post h3 {
-  margin-top: 4px;
+  margin-top: 6px;
+  font-size: 1.15rem;
 }
 
 .post p {
@@ -424,11 +582,23 @@ section {
 
 /* ---------- Footer ---------- */
 .site-footer {
+  position: relative;
   max-width: 680px;
   margin: 0 auto;
-  padding: 0 24px 40px;
+  padding: 28px 24px 40px;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+/* Thin line that fades from lime to nothing */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line-strong) 35%, transparent);
 }
 
 /* ---------- Scroll reveal (see main.js) ---------- */
@@ -447,8 +617,12 @@ section {
 /* ---------- Respect people who disable animations ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero h1::after { animation: none; }
+  .avatar { animation: none; }
+  .status .dot { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .project { transition: none; }
+  .post { transition: none; }
   .row { transition: none; }
   .row .title { transition: none; }
+  .btn { transition: none; }
 }
