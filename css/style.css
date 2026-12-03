@@ -12,10 +12,11 @@
   --soft: #b8b8b8;          /* body text that is not a title */
   --muted: #8c8c8c;         /* dates and small details */
   --line: #262626;
-  --line-strong: #3a3a3a;   /* borders of tags */
-  --card: rgba(16, 16, 16, 0.85);
+  --line-strong: #3a3a3a;   /* borders of tags and boxes */
+  --card: rgba(16, 16, 16, 0.88);
   --accent: #b6f533;        /* lime */
   --accent-glow: rgba(182, 245, 51, 0.18);
+  --accent-soft: rgba(182, 245, 51, 0.07);
 }
 
 /* ---------- Base ---------- */
@@ -239,22 +240,21 @@ section {
   color: var(--accent);
 }
 
-/* ---------- Simple lists (links, latest) ---------- */
+/* ---------- Lists inside a box (latest projects, posts, links) ---------- */
 .list {
   list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .list li {
   border-bottom: 1px solid var(--line);
-  transition: border-color 0.25s;
 }
 
-.list li:first-child {
-  border-top: 1px solid var(--line);
-}
-
-.list li:hover {
-  border-bottom-color: var(--accent);
+.list li:last-child {
+  border-bottom: none;
 }
 
 .row {
@@ -262,8 +262,14 @@ section {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 14px 0;
+  padding: 14px 20px;
   text-decoration: none;
+  transition: background 0.25s;
+}
+
+/* On hover the whole row gets a very soft lime tint */
+.row:hover {
+  background: var(--accent-soft);
 }
 
 .row .title {
@@ -444,5 +450,6 @@ section {
   .hero h1::after { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .project { transition: none; }
+  .row { transition: none; }
   .row .title { transition: none; }
 }
