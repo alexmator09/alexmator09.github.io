@@ -142,7 +142,34 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ---------- 3. Reveal elements when they enter the screen ----------
+// ---------- 3. Copy button for code blocks (Tips pages) ----------
+document.querySelectorAll(".code").forEach((box) => {
+  const code = box.querySelector("code");
+  if (!code) return;
+
+  const button = document.createElement("button");
+  button.className = "copy";
+  button.type = "button";
+  button.textContent = "Copy";
+
+  button.addEventListener("click", () => {
+    navigator.clipboard.writeText(code.textContent).then(() => {
+      button.textContent = "Copied";
+      button.classList.add("done");
+      setTimeout(() => {
+        button.textContent = "Copy";
+        button.classList.remove("done");
+      }, 1500);
+    }).catch(() => {
+      button.textContent = "Error";
+      setTimeout(() => { button.textContent = "Copy"; }, 1500);
+    });
+  });
+
+  box.appendChild(button);
+});
+
+// ---------- 4. Reveal elements when they enter the screen ----------
 // Add the class "reveal" to any element you want to animate
 const items = document.querySelectorAll(".reveal");
 
@@ -170,7 +197,7 @@ const observer = new IntersectionObserver((entries) => {
 
 items.forEach((item) => observer.observe(item));
 
-// ---------- 4. Current year in the footer ----------
+// ---------- 5. Current year in the footer ----------
 const year = document.getElementById("year");
 if (year) {
   year.textContent = new Date().getFullYear();
