@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHCP tips - alexmator09</title>
+  <meta name="description" content="DHCP tips by alexmator09.">
+  <link rel="icon" href="images/profile.png">
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">alexmator09</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a class="active" href="tips.html">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-title reveal">
+      <a class="back" href="tips.html">&larr; All tips</a>
+      <h1>DHCP</h1>
+      <p>How devices get an address automatically, and what to do when it fails.</p>
+    </div>
+
+    <div class="tips">
+
+      <!--
+        ==========================================================
+        HOW TO ADD A NEW TIP
+        1. Copy one full <article class="tip"> ... </article> block below.
+        2. Paste it at the TOP of this list (newest first).
+        3. Change the title, the text and the command.
+        For commands use: <pre><code>your command</code></pre>
+        (the Copy button is added automatically)
+        ==========================================================
+      -->
+
+      <article class="tip reveal">
+        <h3>Check your current lease</h3>
+        <p>See the IP address you got, which DHCP server gave it and when the lease ends.</p>
+        <p class="label">Windows</p>
+        <div class="code"><pre><code>ipconfig /all</code></pre></div>
+        <p class="label">Linux</p>
+        <div class="code"><pre><code>ip -4 addr show
+nmcli device show</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Release and renew the lease</h3>
+        <p>Gives the address back and asks the DHCP server for a new one. It fixes many network problems.</p>
+        <p class="label">Windows</p>
+        <div class="code"><pre><code>ipconfig /release
+ipconfig /renew</code></pre></div>
+        <p class="label">Linux (if dhclient is installed)</p>
+        <div class="code"><pre><code>sudo dhclient -r
+sudo dhclient</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>The DORA process</h3>
+        <p>Four steps every time a device asks for an address:</p>
+        <ul>
+          <li><code>Discover</code> the client shouts (broadcast) looking for a DHCP server</li>
+          <li><code>Offer</code> the server proposes an IP address</li>
+          <li><code>Request</code> the client asks to use that address</li>
+          <li><code>Acknowledge</code> the server confirms and the lease starts</li>
+        </ul>
+      </article>
+
+      <article class="tip reveal">
+        <h3>169.254.x.x means DHCP failed</h3>
+        <p>When a device gets no answer from a DHCP server, it gives itself an address that starts with 169.254 (APIPA). That address has no gateway, so there is no internet.</p>
+        <p>Check the cable or the Wi-Fi, check that the DHCP server is running, and try to renew the lease.</p>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Scope, exclusion and reservation</h3>
+        <p>Three words that appear when you configure a DHCP server:</p>
+        <ul>
+          <li><code>Scope</code> the range of addresses the server can give, with mask, gateway, DNS and lease time</li>
+          <li><code>Exclusion</code> addresses inside the range that the server must not give (printers, servers with a fixed IP)</li>
+          <li><code>Reservation</code> the server always gives the same IP to a device, recognized by its MAC address</li>
+        </ul>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year">2026</span> alexmator09
+  </footer>
+
+  <script src="js/main.js?v=7"></script>
+</body>
+</html>
