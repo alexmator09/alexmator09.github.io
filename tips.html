@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips - alexmator09</title>
+  <meta name="description" content="Short, practical tips by alexmator09, grouped by topic.">
+  <link rel="icon" href="images/profile.png">
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">alexmator09</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a class="active" href="tips.html">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-title reveal">
+      <h1>Tips</h1>
+      <p>Short, practical tricks grouped by topic. Pick a topic to see all its tips.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!--
+        ==========================================================
+        HOW TO ADD A NEW TOPIC
+        1. Copy tips-dns.html and rename the copy, for example tips-linux.html
+        2. Change the title, the description and the tips inside it.
+        3. Copy one full <a class="project"> ... </a> block below.
+        4. Paste it and change the link (href), title, text and tags.
+        ==========================================================
+      -->
+
+      <a class="project reveal" href="tips-dns.html">
+        <div class="project-body">
+          <h3>DNS</h3>
+          <p>How names become IP addresses: lookups, record types and fixing resolution problems.</p>
+          <div class="tags">
+            <span class="tag">6 tips</span>
+            <span class="tag">dig</span>
+            <span class="tag">nslookup</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project reveal" href="tips-dhcp.html">
+        <div class="project-body">
+          <h3>DHCP</h3>
+          <p>How devices get an address automatically: leases, the DORA process and common problems.</p>
+          <div class="tags">
+            <span class="tag">5 tips</span>
+            <span class="tag">ipconfig</span>
+            <span class="tag">ip</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year">2026</span> alexmator09
+  </footer>
+
+  <script src="js/main.js?v=7"></script>
+</body>
+</html>
