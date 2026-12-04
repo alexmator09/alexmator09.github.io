@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS tips - alexmator09</title>
+  <meta name="description" content="DNS tips by alexmator09.">
+  <link rel="icon" href="images/profile.png">
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">alexmator09</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="blog.html">Blog</a>
+      <a class="active" href="tips.html">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-title reveal">
+      <a class="back" href="tips.html">&larr; All tips</a>
+      <h1>DNS</h1>
+      <p>Tricks with dig and nslookup to look up names and fix resolution problems.</p>
+    </div>
+
+    <div class="tips">
+
+      <!--
+        ==========================================================
+        HOW TO ADD A NEW TIP
+        1. Copy one full <article class="tip"> ... </article> block below.
+        2. Paste it at the TOP of this list (newest first).
+        3. Change the title, the text and the command.
+        For commands use: <pre><code>your command</code></pre>
+        (the Copy button is added automatically)
+        ==========================================================
+      -->
+
+      <article class="tip reveal">
+        <h3>Look up a name with dig</h3>
+        <p><code>dig</code> asks a DNS server for a record. Add <code>+short</code> to get only the answer.</p>
+        <div class="code"><pre><code>dig example.com
+dig +short example.com</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Ask for a specific record type</h3>
+        <p>By default you get the A record (IPv4 address). Write the type at the end to ask for another one. The last command is a reverse lookup, from IP to name.</p>
+        <div class="code"><pre><code>dig example.com AAAA
+dig example.com MX
+dig example.com NS
+dig example.com TXT
+dig -x 8.8.8.8</code></pre></div>
+        <p>The most common types:</p>
+        <ul>
+          <li><code>A</code> name to IPv4 address</li>
+          <li><code>AAAA</code> name to IPv6 address</li>
+          <li><code>CNAME</code> alias that points to another name</li>
+          <li><code>MX</code> mail servers of the domain</li>
+          <li><code>NS</code> name servers responsible for the domain</li>
+          <li><code>TXT</code> free text (SPF, domain verification...)</li>
+          <li><code>PTR</code> IP address to name (reverse lookup)</li>
+          <li><code>SOA</code> main data of the zone</li>
+        </ul>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Ask a specific DNS server</h3>
+        <p>Use <code>@</code> to skip your default server. It helps to know if the problem is your DNS server or the domain itself.</p>
+        <div class="code"><pre><code>dig @8.8.8.8 example.com
+dig @1.1.1.1 example.com</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Follow the whole resolution</h3>
+        <p><code>+trace</code> starts at the root servers and follows the path: root, then the TLD servers (like .com) and finally the name server of the domain.</p>
+        <div class="code"><pre><code>dig +trace example.com</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>nslookup (Windows and Linux)</h3>
+        <p>Older than dig, but it is installed by default on Windows. The last command asks a specific server.</p>
+        <div class="code"><pre><code>nslookup example.com
+nslookup -type=MX example.com
+nslookup example.com 8.8.8.8</code></pre></div>
+      </article>
+
+      <article class="tip reveal">
+        <h3>Flush the DNS cache</h3>
+        <p>If a change does not show up, your computer may be using an old cached answer.</p>
+        <p class="label">Windows</p>
+        <div class="code"><pre><code>ipconfig /flushdns</code></pre></div>
+        <p class="label">Linux (systemd-resolved)</p>
+        <div class="code"><pre><code>resolvectl flush-caches</code></pre></div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year">2026</span> alexmator09
+  </footer>
+
+  <script src="js/main.js?v=7"></script>
+</body>
+</html>
