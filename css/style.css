@@ -105,7 +105,8 @@ a:hover {
   text-decoration-color: var(--accent);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -304,7 +305,7 @@ section {
   box-shadow: 0 6px 24px var(--accent-glow);
 }
 
-/* ---------- Section header (title + "See all" link) ---------- */
+/* ---------- Section header (title + optional link) ---------- */
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -339,7 +340,7 @@ section {
   color: var(--accent);
 }
 
-/* ---------- Lists inside a box (latest projects, posts, links) ---------- */
+/* ---------- Lists inside a box (latest projects) ---------- */
 .list {
   list-style: none;
   background: var(--card);
@@ -426,7 +427,7 @@ section {
   white-space: nowrap;
 }
 
-/* ---------- Page titles (Projects and Blog) ---------- */
+/* ---------- Page titles (Projects, Blog, Tips) ---------- */
 .page-title {
   margin-top: 6vh;
 }
@@ -447,7 +448,21 @@ section {
   margin-top: 14px;
 }
 
-/* ---------- Projects page ---------- */
+/* "All tips" link at the top of a topic page */
+.back {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--soft);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+/* ---------- Projects page (also used by the topic cards of Tips) ---------- */
 .projects-grid {
   display: grid;
   gap: 16px;
@@ -535,15 +550,17 @@ section {
   color: var(--accent);
 }
 
-/* ---------- Blog page ---------- */
-.posts {
+/* ---------- Blog page and Tips pages ---------- */
+.posts,
+.tips {
   display: grid;
   gap: 16px;
   margin-top: 32px;
 }
 
-/* Every post is a card, like the projects */
-.post {
+/* Every post and every tip is a card, like the projects */
+.post,
+.tip {
   background: var(--card);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -551,9 +568,13 @@ section {
   transition: transform 0.25s, border-color 0.25s;
 }
 
+.post:hover,
+.tip:hover {
+  border-color: var(--accent);
+}
+
 .post:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
 }
 
 .post-date {
@@ -566,18 +587,102 @@ section {
   font-size: 1.15rem;
 }
 
-.post p {
+.tip h3 {
+  font-size: 1.15rem;
+}
+
+.post p,
+.tip p {
   color: var(--soft);
   margin-top: 10px;
   max-width: 60ch;
 }
 
-.post code {
+/* Small gray label above a code block (Windows, Linux...) */
+.tip .label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 14px;
+  margin-bottom: -6px;
+}
+
+/* Lists inside a tip */
+.tip ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  color: var(--soft);
+  max-width: 60ch;
+}
+
+.tip li {
+  margin-top: 6px;
+}
+
+.tip li::marker {
+  color: var(--accent);
+}
+
+/* Small code inside a sentence */
+.post code,
+.tip p code,
+.tip li code {
   background: var(--card);
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   padding: 1px 6px;
   font-size: 0.9em;
+  color: var(--text);
+}
+
+/* ---------- Code blocks with a Copy button (see main.js) ---------- */
+.code {
+  position: relative;
+  margin-top: 14px;
+}
+
+.code pre {
+  background: #060606;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 14px 76px 14px 16px;
+  overflow-x: auto;
+  line-height: 1.7;
+}
+
+.code pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--soft);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.copy:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* After copying, the button turns lime for a moment */
+.copy.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0a0a;
 }
 
 /* ---------- Footer ---------- */
@@ -622,6 +727,7 @@ section {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .project { transition: none; }
   .post { transition: none; }
+  .tip { transition: none; }
   .row { transition: none; }
   .row .title { transition: none; }
   .btn { transition: none; }
